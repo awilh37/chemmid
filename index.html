@@ -3,27 +3,70 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Chemistry Midterm Review</title>
-    <link rel="stylesheet" href="style.css?v=1">
+    <title>Chemistry Midterm Quiz</title>
+    <link rel="stylesheet" href="style.css?v=2">
 </head>
 <body>
     <div class="container">
         <header class="header">
-            <h1>🧪 Chemistry Midterm Review</h1>
-            <p class="subtitle">Interactive Study Guide</p>
+            <h1>🧪 Chemistry Midterm Quiz</h1>
+            <p class="subtitle">Test Your Knowledge</p>
         </header>
 
-        <nav class="controls">
-            <input type="text" id="searchInput" placeholder="Search questions..." class="search-bar">
-            <button id="revealAllBtn" class="btn btn-primary">Reveal All Answers</button>
-            <button id="hideAllBtn" class="btn btn-secondary">Hide All Answers</button>
-        </nav>
+        <!-- Quiz Mode -->
+        <div id="quizMode" style="display: none;">
+            <!-- Quiz Progress -->
+            <div class="quiz-progress">
+                <div class="progress-info">
+                    <span id="questionCounter">Question 1 of 0</span>
+                    <span id="scoreDisplay" class="score">Score: 0/0</span>
+                </div>
+                <div class="progress-bar">
+                    <div id="progressFill" class="progress-fill"></div>
+                </div>
+            </div>
 
-        <div class="content" id="content">
-            <!-- Dynamically generated content -->
+            <!-- Quiz Content -->
+            <div class="quiz-container" id="quizContent">
+                <!-- Dynamically generated -->
+            </div>
+
+            <!-- Navigation Buttons -->
+            <div class="quiz-nav">
+                <button id="prevBtn" class="btn btn-secondary">← Previous</button>
+                <button id="nextBtn" class="btn btn-primary">Next →</button>
+                <button id="submitBtn" class="btn btn-success" style="display: none;">Submit Quiz</button>
+            </div>
+        </div>
+
+        <!-- Start Screen -->
+        <div id="startScreen">
+            <nav class="controls">
+                <input type="text" id="sectionFilterInput" placeholder="Filter by chapter..." class="search-bar">
+            </nav>
+            <div class="section-selector" id="sectionSelector">
+                <!-- Dynamically generated section buttons -->
+            </div>
+        </div>
+
+        <!-- Results Screen -->
+        <div id="resultsScreen" style="display: none;">
+            <div class="results-container">
+                <div class="results-header">
+                    <h2 id="resultsTitle">Quiz Complete!</h2>
+                    <div class="results-score" id="resultsScore"></div>
+                </div>
+                <div id="resultsList" class="results-list">
+                    <!-- Dynamically generated results -->
+                </div>
+                <div class="results-actions">
+                    <button id="retryBtn" class="btn btn-primary">Retake Quiz</button>
+                    <button id="homeBtn" class="btn btn-secondary">Back to Home</button>
+                </div>
+            </div>
         </div>
     </div>
 
-    <script src="script.js?v=1"></script>
+    <script src="script.js?v=2"></script>
 </body>
 </html>
